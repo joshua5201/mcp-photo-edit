@@ -15,3 +15,5 @@ __pycache__/
 !tests/fixtures/raw/no_people_bird.nef
 plans/
 .codex
+
+/repos/

@@ -7,7 +7,7 @@ This file is a fast handoff for future work on `mcp-photo-edit`.
 - MCP server for agent-driven photo editing
 - Public package / module: `mcp_photo_edit`
 - Public CLI entrypoint: `mcp-photo-edit`
-- Current backend: `LocalFileBackend` calling `mcp-photo-edit-rawtherapee` in-process
+- Current backend: `LocalFileBackend` calling `mcp_photo_edit.rawtherapee` in-process
 - Repo also ships a reusable skill at `skills/mcp-photo-edit`
 
 ## Backend Status
@@ -64,7 +64,7 @@ Sessions are stateful and workspace-backed. The public API is adjustment-based, 
 ## Important Implementation Notes
 
 - Sessions persist an internal renderer-neutral `state_path`.
-- RawTherapee implementation details belong to `mcp-photo-edit-rawtherapee`.
+- RawTherapee implementation details belong to `mcp_photo_edit.rawtherapee`.
 - Preview rendering and final export are separate operations.
 - Crop math must use the full developed image dimensions as the canonical base, not the dimensions of an already-cropped preview.
 - `exiftool` is used when available as a metadata fallback, but the authoritative geometry base should come from real rendered dimensions when needed.

@@ -1,0 +1,69 @@
+{
+  "$defs": {
+    "ErrorCode": {
+      "description": "Stable error categories shared by all transports.",
+      "enum": [
+        "VALIDATION_ERROR",
+        "NOT_FOUND",
+        "CONFLICT",
+        "UNSUPPORTED_OPERATION",
+        "ASSET_UNAVAILABLE",
+        "RENDER_FAILED",
+        "CANCELLED",
+        "BACKEND_UNAVAILABLE",
+        "INTERNAL_ERROR"
+      ],
+      "title": "ErrorCode",
+      "type": "string"
+    },
+    "JsonValue": {}
+  },
+  "additionalProperties": false,
+  "description": "Transport-independent structured failure.",
+  "properties": {
+    "code": {
+      "$ref": "#/$defs/ErrorCode"
+    },
+    "command_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Command Id"
+    },
+    "details": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "title": "Details",
+      "type": "object"
+    },
+    "message": {
+      "minLength": 1,
+      "title": "Message",
+      "type": "string"
+    },
+    "retriable": {
+      "title": "Retriable",
+      "type": "boolean"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "code",
+    "message",
+    "retriable"
+  ],
+  "title": "ErrorEnvelope",
+  "type": "object"
+}

@@ -281,6 +281,8 @@ capabilities.
 
 ```text
 src/mcp_photo_edit/
+  core/            Render contracts and versioned JSON schemas
+  rawtherapee/     In-process service, PP3 generation and CLI rendering
   interfaces.py    Backend protocols
   backend.py       Local file editing backend
   models.py        Pydantic schemas and validation

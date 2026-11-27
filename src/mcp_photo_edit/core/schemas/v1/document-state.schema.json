@@ -1,0 +1,376 @@
+{
+  "$defs": {
+    "AdjustmentState": {
+      "additionalProperties": false,
+      "description": "Complete renderer-neutral adjustment snapshot.",
+      "properties": {
+        "color_temperature": {
+          "anyOf": [
+            {
+              "maximum": 60000.0,
+              "minimum": 1500.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color Temperature"
+        },
+        "contrast": {
+          "default": 0.0,
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Contrast",
+          "type": "number"
+        },
+        "denoise_chroma": {
+          "default": 0.0,
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Denoise Chroma",
+          "type": "number"
+        },
+        "denoise_detail": {
+          "default": 0.0,
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Denoise Detail",
+          "type": "number"
+        },
+        "denoise_luma": {
+          "default": 0.0,
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Denoise Luma",
+          "type": "number"
+        },
+        "exposure": {
+          "default": 0.0,
+          "maximum": 5.0,
+          "minimum": -5.0,
+          "title": "Exposure",
+          "type": "number"
+        },
+        "green_balance": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.02,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Green Balance"
+        },
+        "highlights": {
+          "default": 0.0,
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Highlights",
+          "type": "number"
+        },
+        "rgb_mixer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RGBMixer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "saturation": {
+          "default": 0.0,
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Saturation",
+          "type": "number"
+        },
+        "shadows": {
+          "default": 0.0,
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Shadows",
+          "type": "number"
+        },
+        "sharpen_amount": {
+          "default": 0,
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Sharpen Amount",
+          "type": "integer"
+        },
+        "sharpen_contrast": {
+          "default": 20.0,
+          "maximum": 200.0,
+          "minimum": 0.0,
+          "title": "Sharpen Contrast",
+          "type": "number"
+        },
+        "sharpen_radius": {
+          "default": 0.5,
+          "maximum": 3.0,
+          "minimum": 0.3,
+          "title": "Sharpen Radius",
+          "type": "number"
+        }
+      },
+      "title": "AdjustmentState",
+      "type": "object"
+    },
+    "CropRect": {
+      "additionalProperties": false,
+      "description": "Normalized crop rectangle in developed-image coordinates.",
+      "properties": {
+        "bottom": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Bottom",
+          "type": "number"
+        },
+        "left": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Left",
+          "type": "number"
+        },
+        "right": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Right",
+          "type": "number"
+        },
+        "top": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Top",
+          "type": "number"
+        }
+      },
+      "required": [
+        "left",
+        "top",
+        "right",
+        "bottom"
+      ],
+      "title": "CropRect",
+      "type": "object"
+    },
+    "GeometryState": {
+      "additionalProperties": false,
+      "description": "Renderer-neutral geometry applied before crop coordinates are interpreted.",
+      "properties": {
+        "crop": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CropRect"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "orientation": {
+          "default": 0,
+          "enum": [
+            -90,
+            0,
+            90,
+            180
+          ],
+          "title": "Orientation",
+          "type": "integer"
+        }
+      },
+      "title": "GeometryState",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "RGBMixer": {
+      "additionalProperties": false,
+      "description": "Per-output RGB mixer rows in percentage units.",
+      "properties": {
+        "blue": {
+          "default": [
+            0.0,
+            0.0,
+            100.0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Blue",
+          "type": "array"
+        },
+        "green": {
+          "default": [
+            0.0,
+            100.0,
+            0.0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Green",
+          "type": "array"
+        },
+        "red": {
+          "default": [
+            100.0,
+            0.0,
+            0.0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Red",
+          "type": "array"
+        }
+      },
+      "title": "RGBMixer",
+      "type": "object"
+    },
+    "SourceAsset": {
+      "additionalProperties": false,
+      "description": "Stable identity and known geometry for the immutable source asset.",
+      "properties": {
+        "asset_id": {
+          "minLength": 1,
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "content_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Content Hash",
+          "type": "string"
+        },
+        "exif_orientation": {
+          "anyOf": [
+            {
+              "maximum": 8,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exif Orientation"
+        },
+        "media_type": {
+          "minLength": 1,
+          "title": "Media Type",
+          "type": "string"
+        },
+        "pixel_height": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pixel Height"
+        },
+        "pixel_width": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pixel Width"
+        }
+      },
+      "required": [
+        "asset_id",
+        "content_hash",
+        "media_type"
+      ],
+      "title": "SourceAsset",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Complete durable state for one edited document revision.",
+  "properties": {
+    "adjustments": {
+      "$ref": "#/$defs/AdjustmentState"
+    },
+    "document_id": {
+      "minLength": 1,
+      "title": "Document Id",
+      "type": "string"
+    },
+    "extensions": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "title": "Extensions",
+      "type": "object"
+    },
+    "geometry": {
+      "$ref": "#/$defs/GeometryState"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/SourceAsset"
+    }
+  },
+  "required": [
+    "document_id",
+    "source"
+  ],
+  "title": "DocumentState",
+  "type": "object"
+}

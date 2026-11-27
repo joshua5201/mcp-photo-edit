@@ -1,0 +1,89 @@
+{
+  "$defs": {
+    "RenderKind": {
+      "description": "Quality class requested from a render engine.",
+      "enum": [
+        "PREVIEW",
+        "EXPORT"
+      ],
+      "title": "RenderKind",
+      "type": "string"
+    },
+    "RendererInfo": {
+      "additionalProperties": false,
+      "description": "Engine identity reported with a render result.",
+      "properties": {
+        "adapter_version": {
+          "minLength": 1,
+          "title": "Adapter Version",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        }
+      },
+      "required": [
+        "name",
+        "adapter_version"
+      ],
+      "title": "RendererInfo",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Discoverable features of a render service implementation.",
+  "properties": {
+    "output_media_types": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Output Media Types",
+      "type": "array"
+    },
+    "render_kinds": {
+      "items": {
+        "$ref": "#/$defs/RenderKind"
+      },
+      "title": "Render Kinds",
+      "type": "array"
+    },
+    "renderer": {
+      "$ref": "#/$defs/RendererInfo"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "supported_adjustments": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Supported Adjustments",
+      "type": "array"
+    }
+  },
+  "required": [
+    "renderer",
+    "render_kinds",
+    "supported_adjustments",
+    "output_media_types"
+  ],
+  "title": "RenderCapabilities",
+  "type": "object"
+}

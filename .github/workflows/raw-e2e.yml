@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/raw-e2e.yml"
       - "pyproject.toml"
+      - "uv.lock"
       - "src/**"
       - "tests/e2e/**"
       - "tests/fixtures/raw/**"
@@ -14,6 +15,7 @@ on:
     paths:
       - ".github/workflows/raw-e2e.yml"
       - "pyproject.toml"
+      - "uv.lock"
       - "src/**"
       - "tests/e2e/**"
       - "tests/fixtures/raw/**"
@@ -72,5 +74,9 @@ jobs:
           printf '%s\n' "$RAWTHERAPEE_VERSION_OUTPUT" | grep --fixed-strings "RawTherapee, version 5.12"
           echo "RAWTHERAPEE_CLI=$RAWTHERAPEE_CLI_PATH" >> "$GITHUB_ENV"
 
-      - name: Run MCP stdio and RawTherapee E2E
-        run: uv run --frozen pytest -m raw_e2e
+      - name: Run MCP stdio and RawTherapee E2E with the built wheel
+        run: |
+          uv build --wheel --no-sources
+          uv pip install --reinstall --no-deps dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$GITHUB_WORKSPACE/.venv/bin/pytest" -o pythonpath= -m raw_e2e "$GITHUB_WORKSPACE/tests/e2e"

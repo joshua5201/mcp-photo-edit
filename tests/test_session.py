@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 
 import pytest
-from mcp_photo_edit_rawtherapee.diagnostics import ImageDiagnostics
 from PIL import Image, ImageDraw
 
 from mcp_photo_edit.errors import ValidationError
@@ -15,6 +14,7 @@ from mcp_photo_edit.models import (
     DiagnosticSummary,
     SourceImageInfo,
 )
+from mcp_photo_edit.rawtherapee.diagnostics import ImageDiagnostics
 from mcp_photo_edit.session import SessionManager
 
 

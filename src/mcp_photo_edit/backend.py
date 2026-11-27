@@ -7,10 +7,12 @@ import mimetypes
 import uuid
 from pathlib import Path
 
-from mcp_photo_edit_core import (
+from pydantic import BaseModel
+
+from mcp_photo_edit.core import (
     AdjustmentState as ContractAdjustmentState,
 )
-from mcp_photo_edit_core import (
+from mcp_photo_edit.core import (
     CropRect,
     DocumentState,
     GeometryState,
@@ -18,8 +20,7 @@ from mcp_photo_edit_core import (
     RenderRequest,
     SourceAsset,
 )
-from mcp_photo_edit_rawtherapee import RawEditService
-from pydantic import BaseModel
+from mcp_photo_edit.rawtherapee import RawEditService
 
 from .errors import RenderFailedError
 from .interfaces import SessionRenderBackend

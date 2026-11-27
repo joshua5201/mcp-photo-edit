@@ -379,8 +379,7 @@ version = "0.3.0"
 source = { editable = "." }
 dependencies = [
     { name = "mcp", extra = ["cli"] },
-    { name = "mcp-photo-edit-core" },
-    { name = "mcp-photo-edit-rawtherapee" },
+    { name = "pillow" },
     { name = "pydantic" },
 ]
 
@@ -395,8 +394,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "mcp", extras = ["cli"], specifier = ">=1.0,<2" },
-    { name = "mcp-photo-edit-core", specifier = ">=0.1,<0.2" },
-    { name = "mcp-photo-edit-rawtherapee", specifier = ">=0.1,<0.2" },
+    { name = "pillow", specifier = ">=10,<13" },
     { name = "pydantic", specifier = ">=2.7,<3" },
 ]
 
@@ -406,32 +404,6 @@ dev = [
     { name = "build", specifier = ">=1.2,<2" },
     { name = "pytest", specifier = ">=8,<10" },
     { name = "ruff", specifier = ">=0.12,<1" },
-]
-
-[[package]]
-name = "mcp-photo-edit-core"
-version = "0.1.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "pydantic" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/31/15/1651e9e045e02f4920cf32c05c261a24c6b325ebc3a1a70823ae859d4e22/mcp_photo_edit_core-0.1.0.tar.gz", hash = "sha256:eb9e00176fe378a481fe087c71acbd7c29d0c449998136ed8d8de6488392e8da", size = 15857, upload-time = "2026-08-05T01:43:08.311Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/0d/c0/088faaf3e05f3829245234cbf99c156a6d4455f6b921c26c19473f3d8c6a/mcp_photo_edit_core-0.1.0-py3-none-any.whl", hash = "sha256:0a31fcf62d6c5000c946968c16a4e592511ce33ad398f24f20b5613a16a4e87f", size = 11167, upload-time = "2026-08-05T01:43:07.193Z" },
-]
-
-[[package]]
-name = "mcp-photo-edit-rawtherapee"
-version = "0.1.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "mcp-photo-edit-core" },
-    { name = "pillow" },
-    { name = "pydantic" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/b6/03/10ac9859f4631394250585cc47a846bd01d9a41612571b0e0ed2270253a5/mcp_photo_edit_rawtherapee-0.1.0.tar.gz", hash = "sha256:144760f3f9b7faf948c6726d5e52ff6d66891cd28d4216e0a97b1156bec7817f", size = 24885, upload-time = "2026-08-05T01:58:02.842Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/91/93/e900bc3b25850176336ff8b932e50dbe14fb5e1102b2e310bb47c326311f/mcp_photo_edit_rawtherapee-0.1.0-py3-none-any.whl", hash = "sha256:634c78cad67e81b50e60cc3b7658f494b085aeddb4be59a8511ee82b4562da24", size = 25315, upload-time = "2026-08-05T01:58:01.725Z" },
 ]
 
 [[package]]
